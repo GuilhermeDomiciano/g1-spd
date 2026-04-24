@@ -1,0 +1,9 @@
+=== LEILÃO: Notebook Dell ===
+Início: 2026-04-24 11:13:00
+[11:13:05] bob deu lance de R$ 230.00
+[11:13:09] alice deu lance de R$ 430.00
+[11:13:20] bob deu lance de R$ 500.00
+[11:13:24] alice deu lance de R$ 800.00
+[11:13:27] bob deu lance de R$ 10000.00
+Encerrado: 2026-04-24 11:13:30
+VENCEDOR: bob — R$ 10000.00
