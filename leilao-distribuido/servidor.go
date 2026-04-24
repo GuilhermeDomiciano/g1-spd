@@ -20,15 +20,7 @@ import (
 )
 
 // ── Constantes do protocolo ──────────────────────────────────────────────────
-const (
-	MSG_AUTH_OK   = "AUTH_OK"
-	MSG_AUTH_FAIL = "AUTH_FAIL"
-	MSG_END       = "END"
-	PREFIX_ITEM   = "ITEM:"
-	PREFIX_BID    = "BID:"
-	PREFIX_WIN    = "WIN:"
-	PREFIX_ERROR  = "ERR:"
-)
+// Definidas em cliente.go para evitar duplicação no pacote main.
 
 // ── Usuários autorizados (hardcoded) ─────────────────────────────────────────
 var usuarios = map[string]string{
@@ -48,7 +40,7 @@ type Lance struct {
 
 // Leilao mantém todo o estado compartilhado entre goroutines
 type Leilao struct {
-	mu         sync.Mutex          // protege todos os campos abaixo (race condition)
+	mu         sync.Mutex // protege todos os campos abaixo (race condition)
 	item       string
 	lanceAtual float64
 	vencedor   string
@@ -331,7 +323,7 @@ func operadorLoop() {
 
 // ── Main ─────────────────────────────────────────────────────────────────────
 
-func main() {
+func servidorMain() {
 	// Gera certificado TLS autoassinado em memória (sem arquivo em disco)
 	cert := gerarCertificado()
 	tlsConfig := &tls.Config{Certificates: []tls.Certificate{cert}}
